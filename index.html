@@ -1,385 +1,221 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sultan Al-enzi, cybersecurity student, eJPT and eWPT certified.">
 <title>Sultan Al-enzi</title>
-<meta name="description" content="Sultan Al-enzi — Cybersecurity student at the University of Hafr Al-Batin, eJPT certified.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d1117; --surface:#161b22; --surface-2:#1c2330;
-  --border:#293040; --text:#e6edf3; --muted:#8b98a9;
-  --accent:#4f9cf9; --accent-soft:rgba(79,156,249,.12);
-  --radius:14px; --maxw:880px;
-}
-:root[data-theme="light"]{
-  --bg:#f7f8fa; --surface:#ffffff; --surface-2:#f0f2f6;
-  --border:#e2e6ec; --text:#141922; --muted:#5d6878;
-  --accent:#1f6feb; --accent-soft:rgba(31,111,235,.10);
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#f7f8fa; --surface:#ffffff; --surface-2:#f0f2f6;
-    --border:#e2e6ec; --text:#141922; --muted:#5d6878;
-    --accent:#1f6feb; --accent-soft:rgba(31,111,235,.10);
-  }
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0f16;--panel:#141823;--line:#272d3d;--ink:#d3cfc6;--amber:#c58b62;--steel:#74a9a4}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 700px at 80% -10%,#1c1a2e,transparent),var(--bg) fixed;color:var(--ink);font:16px/1.7 'Courier Prime',monospace;padding:24px 14px}
+.folder{max-width:860px;margin:auto}
+h1,h2,summary,figcaption b{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.15;letter-spacing:.03em}
+h1{font-size:clamp(48px,11vw,96px);margin:8vh 0 12px;color:#efeae0}
+h2{font-size:26px;margin:64px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--amber)}
+.btn{display:inline-block;border:1px solid var(--steel);color:var(--steel);padding:8px 16px;margin-top:20px;text-decoration:none}
+.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+figure,details{background:var(--panel);border:1px solid var(--line)}
+figure{padding:10px}img{width:100%;display:block}figcaption{font-size:14px;margin-top:8px}
+details{margin-bottom:12px}summary{cursor:pointer;padding:12px 16px}details div{padding:0 18px 16px}
+ul{padding-left:20px}a{color:var(--steel)}
+.ch{display:inline-block;transition:color .5s,text-shadow .5s}
+.ch.zap{color:#e6faf6;text-shadow:0 0 8px var(--steel);transition:none;transform:translate(var(--x),var(--y))}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--amber)}
+.ch,img{transition:opacity .25s,color .5s,text-shadow .5s}
+.hide{opacity:0}
+.ghost{border-color:transparent!important;background:transparent!important}
+#skip{position:fixed;bottom:16px;right:16px;z-index:6;background:var(--panel);color:var(--steel);border:1px solid var(--line);padding:8px 14px;font:14px 'Courier Prime',monospace;cursor:pointer}
+.ch,img{transition:opacity .25s,color .5s,text-shadow .5s,translate .45s cubic-bezier(.3,1.8,.5,1)}
+.born{animation:weld 1s ease-out}
+@keyframes weld{from{color:#fff;text-shadow:0 0 12px var(--amber),0 0 3px var(--amber);translate:0 -9px}}
+#hud{position:fixed;bottom:16px;left:16px;z-index:6;font:13px 'Courier Prime',monospace;color:var(--steel);background:var(--panel);border:1px solid var(--line);padding:8px 12px}
+#hud i{display:block;height:2px;margin-top:5px;background:var(--amber);width:0;transition:width .3s}
 html{scroll-behavior:smooth}
-body{
-  background:var(--bg); color:var(--text);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  line-height:1.65; -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
-img{max-width:100%; display:block}
-
-/* ---------- nav ---------- */
-.nav{
-  position:sticky; top:0; z-index:50;
-  background:color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-}
-.nav-in{
-  max-width:var(--maxw); margin:0 auto; padding:14px 20px;
-  display:flex; align-items:center; gap:22px;
-}
-.brand{font-weight:700; letter-spacing:-.01em; margin-right:auto}
-.nav-links{display:flex; gap:19px}
-.nav-links a{color:var(--muted); font-size:.89rem; font-weight:500; transition:color .18s}
-.nav-links a:hover{color:var(--accent)}
-.toggle{
-  background:none; border:1px solid var(--border); color:var(--muted);
-  width:34px; height:34px; border-radius:9px; cursor:pointer;
-  display:inline-flex; align-items:center; justify-content:center;
-  transition:.18s; flex-shrink:0; padding:0;
-}
-.toggle svg{width:16px; height:16px; stroke:currentColor; fill:none;
-  stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
-.toggle:hover{color:var(--accent); border-color:var(--accent)}
-
-/* ---------- layout ---------- */
-.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
-section{padding:46px 0; border-bottom:1px solid var(--border)}
-section:last-of-type{border-bottom:none}
-.label{
-  font-family:'JetBrains Mono',monospace; font-size:.74rem;
-  letter-spacing:.14em; text-transform:uppercase;
-  color:var(--accent); margin-bottom:16px;
-}
-.body-text{color:var(--muted); max-width:62ch}
-
-/* ---------- hero ---------- */
-.hero{padding:64px 0 46px; border-bottom:1px solid var(--border)}
-.hero h1{font-size:clamp(2.1rem,6vw,3rem); font-weight:700; letter-spacing:-.025em; line-height:1.15}
-.hero .role{color:var(--accent); font-weight:600; font-size:1.06rem; margin-top:10px}
-.hero .intro{color:var(--muted); margin-top:16px; max-width:56ch}
-.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
-.btn{
-  display:inline-flex; align-items:center; gap:7px;
-  padding:9px 16px; border-radius:9px; font-size:.88rem; font-weight:500;
-  border:1px solid var(--border); background:var(--surface);
-  transition:.18s; cursor:pointer; font-family:inherit; color:inherit;
-}
-.btn:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-.btn.primary:hover{opacity:.9; color:#fff}
-
-/* ---------- cards ---------- */
-.card{
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); padding:20px 22px; margin-bottom:14px;
-}
-.card:last-child{margin-bottom:0}
-.card h3{font-size:1.04rem; font-weight:600}
-.card .meta{
-  color:var(--muted); font-size:.85rem; margin-top:3px;
-  font-family:'JetBrains Mono',monospace;
-}
-.card p{color:var(--muted); font-size:.93rem; margin-top:11px}
-.card ul{margin-top:11px; padding-left:18px; color:var(--muted); font-size:.93rem}
-.card li{margin-bottom:5px}
-.card li::marker{color:var(--accent)}
-
-/* ---------- certification ---------- */
-.cert{
-  display:grid; grid-template-columns:230px 1fr; gap:22px; align-items:center;
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); padding:20px 22px;
-}
-.cert-img{
-  border:1px solid var(--border); border-radius:9px;
-  overflow:hidden; background:var(--surface-2);
-}
-.cert-img img{width:100%; height:auto}
-.cert h3{font-size:1.1rem; font-weight:600}
-.cert .issuer{color:var(--accent); font-size:.9rem; font-weight:500; margin-top:2px}
-.cert dl{margin-top:13px; display:grid; grid-template-columns:auto 1fr; gap:5px 14px; font-size:.86rem}
-.cert dt{color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:.78rem}
-.cert dd{color:var(--text)}
-
-/* ---------- skills ---------- */
-.skill-group{margin-bottom:18px}
-.skill-group:last-child{margin-bottom:0}
-.skill-group h4{font-size:.88rem; font-weight:600; margin-bottom:9px}
-.tags{display:flex; flex-wrap:wrap; gap:7px}
-.tag{
-  background:var(--accent-soft); color:var(--accent);
-  border:1px solid transparent; padding:4px 11px; border-radius:7px;
-  font-size:.82rem; font-family:'JetBrains Mono',monospace;
-}
-
-/* ---------- contact ---------- */
-.contact-list{display:flex; flex-direction:column; gap:1px; margin-top:4px}
-.contact-list a{
-  display:flex; align-items:center; gap:12px; padding:13px 2px;
-  border-bottom:1px solid var(--border); font-size:.94rem; transition:.18s;
-}
-.contact-list a:last-child{border-bottom:none}
-.contact-list a:hover{color:var(--accent); padding-left:6px}
-.contact-list .k{
-  color:var(--muted); font-family:'JetBrains Mono',monospace;
-  font-size:.78rem; width:82px; flex-shrink:0;
-}
-footer{padding:28px 0 40px; color:var(--muted); font-size:.83rem; text-align:center}
-
-/* ---------- responsive ---------- */
-@media (max-width:660px){
-  .nav-links{display:none}
-  .hero{padding:44px 0 34px}
-  section{padding:36px 0}
-  .cert{grid-template-columns:1fr; gap:16px}
-  .contact-list .k{width:70px}
-}
-
-/* ---------- print (Ctrl+P → PDF) ---------- */
-@media print{
-  .nav,.actions,footer,.cert-img{display:none}
-  body{background:#fff; color:#000; font-size:11pt}
-  section{padding:14px 0; border-color:#ddd; break-inside:avoid}
-  .card,.cert{border-color:#ddd; padding:10px 0; margin-bottom:8px; background:none}
-  .cert{display:block}
-  .hero{padding:0 0 14px}
-  .tag{background:none; border:1px solid #bbb; color:#000}
-  .label,.hero .role,.cert .issuer,.card li::marker{color:#000}
-  a{color:#000}
-}
+#nav{position:sticky;top:0;z-index:6;display:flex;gap:22px;overflow-x:auto;padding:12px 0;background:#0d0f16ee;border-bottom:1px solid var(--line);white-space:nowrap}
+#nav a{text-decoration:none;font-size:14px}
+h2{scroll-margin-top:60px}
+@media print{canvas,#hud,#skip,#nav{display:none!important}body{background:#fff!important;color:#000!important}
+.hide{opacity:1!important}h1,h2,a,figcaption{color:#000!important}figure,details{background:none!important;border-color:#999!important}.ch{text-shadow:none!important;animation:none!important}}
+@media(max-width:600px){#hud{display:none}body{padding-bottom:70px}}
+pre{overflow-x:auto;background:#090b11;border-left:3px solid #e0795a;padding:14px;font:13px/1.7 'Courier Prime',monospace}
+pre.ok{border-color:#74a9a4}
+button.btn{background:none;font:inherit;cursor:pointer}
+#tb,#term{position:fixed;right:16px;z-index:7;background:#090b11;color:var(--steel);border:1px solid var(--line);font:14px 'Courier Prime',monospace}
+#tb{bottom:64px;padding:8px 12px;cursor:pointer}
+#term{bottom:110px;width:min(420px,calc(100% - 32px));padding:12px}
+#out{max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#cmd{width:100%;margin-top:8px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;padding-top:8px}
+@media print{#tb,#term,#patch{display:none!important}}
 </style>
 </head>
 <body>
+<main class="folder"><div class="sheet">
+<nav id="nav"><a href="#certs">Certifications</a><a href="#work">Projects</a><a href="#finding">Finding</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<h1>Sultan Al-enzi</h1>
+<p><b>Focus:</b> Web application penetration testing<br><b>Status:</b> eJPT and eWPT certified</p>
+<a class="btn" href="mailto:sosa.slt123@gmail.com">Contact me</a>
+<a class="btn" href="assets/Sultan_Al-enzi_CV.pdf" download>Download CV</a>
 
-<header class="nav">
-  <div class="nav-in">
-    <a href="#top" class="brand">Sultan Al-enzi</a>
-    <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  </div>
-</header>
+<h2>Profile</h2>
+<p>Studying cybersecurity at the University of Hafr Al-Batin. Interested in offensive security and how real applications fail. Built a web application from database design to deployment, with parameterized queries, input validation and access control.</p>
 
-<div class="wrap">
-
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <h1>Sultan Al-enzi</h1>
-    <p class="role">Cybersecurity Student &middot; eJPT Certified</p>
-    <p class="intro">
-      Cybersecurity undergraduate at the University of Hafr Al-Batin, focused on penetration
-      testing and the security of web applications — finding where they break, and building
-      them so they don't.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:sosa.slt123@gmail.com">Email Me</a>
-      <a class="btn" href="https://www.linkedin.com/in/sultain-al-enzi-075784326/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/sultanafk" target="_blank" rel="noopener">GitHub</a>
-      <button class="btn" onclick="window.print()">Download CV</button>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about">
-    <p class="label">About</p>
-    <p class="body-text">
-      I am a Cybersecurity student with an interest in offensive security and how real
-      applications fail. I hold the eJPT certification in penetration testing, and during my
-      cooperative training I built a full-stack web application end to end — from database
-      design through to deployment — applying secure coding practices such as parameterized
-      queries, input validation, and access control along the way.
-    </p>
-  </section>
-
-  <!-- Certifications -->
-  <section id="certifications">
-    <p class="label">Certifications</p>
-    <div class="cert">
-      <div class="cert-img">
-        <img src="assets/ejpt.png" alt="eJPT certificate — Sultan Al-enzi, INE Security">
-      </div>
-      <div>
-        <h3>eJPT — Junior Penetration Tester</h3>
-        <p class="issuer">INE Security</p>
-        <dl>
-          <dt>Awarded</dt><dd>May 29, 2026</dd>
-          <dt>ID</dt><dd>183799058</dd>
-        </dl>
-        <p>
-          A hands-on certification covering assessment methodology, network and host
-          reconnaissance, vulnerability assessment, and web application attacks — all
-          validated through a practical exam.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section id="education">
-    <p class="label">Education</p>
-    <div class="card">
-      <h3>Bachelor of Science in Cybersecurity</h3>
-      <p class="meta">University of Hafr Al-Batin (UHB) &middot; Saudi Arabia</p>
-      <p>
-        College of Computer Science and Engineering. Coursework covering network security,
-        secure software development, databases, and programming fundamentals.
-      </p>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience">
-    <p class="label">Experience</p>
-    <div class="card">
-      <h3>Cooperative Training — Full Stack Web Development</h3>
-      <p class="meta">Riyadh Second Health Cluster &middot; Jun 2026 – Aug 2026</p>
-      <p>
-        Eight-week cooperative training at King Fahad Medical City, within the IT department
-        supporting the cluster's digital services.
-      </p>
-      <ul>
-        <li>Built a complete ASP.NET Web Forms application backed by Microsoft SQL Server.</li>
-        <li>Implemented full CRUD functionality using GridView and Repeater data controls.</li>
-        <li>Used parameterized SQL queries to protect the data layer against SQL injection.</li>
-        <li>Added server-side validation and error handling to prevent runtime failures.</li>
-        <li>Implemented data export to Excel, Word, and PDF, plus email notifications over SMTP.</li>
-        <li>Deployed the application to a live host and configured its security settings.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects">
-    <p class="label">Projects</p>
-    <div class="card">
-      <h3>Cat Store Management System</h3>
-      <p class="meta">ASP.NET Web Forms &middot; C# &middot; SQL Server</p>
-      <p>
-        A web application for managing store products, built during cooperative training.
-        Covers the full stack — interface, business logic, data access, and deployment.
-      </p>
-      <ul>
-        <li>Product management: add, edit, delete, and display records from the database.</li>
-        <li>Two presentation approaches compared: editable GridView and read-only Repeater.</li>
-        <li>Export module producing Excel, Word, and PDF output from live data.</li>
-        <li>Contact form delivering messages through an SMTP mail service.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills">
-    <p class="label">Skills</p>
-
-    <div class="skill-group">
-      <h4>Security</h4>
-      <div class="tags">
-        <span class="tag">Penetration Testing</span><span class="tag">Web App Security</span>
-        <span class="tag">Network Reconnaissance</span><span class="tag">Vulnerability Assessment</span>
-        <span class="tag">Secure Coding</span><span class="tag">SQL Injection Prevention</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <h4>Development</h4>
-      <div class="tags">
-        <span class="tag">C#</span><span class="tag">ASP.NET Web Forms</span>
-        <span class="tag">Entity Framework</span><span class="tag">HTML</span>
-        <span class="tag">CSS</span><span class="tag">JavaScript</span>
-        <span class="tag">jQuery</span><span class="tag">Bootstrap</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <h4>Databases &amp; Tools</h4>
-      <div class="tags">
-        <span class="tag">Microsoft SQL Server</span><span class="tag">T-SQL</span>
-        <span class="tag">Visual Studio</span><span class="tag">IIS</span>
-        <span class="tag">Git</span><span class="tag">Power BI</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <h4>Languages</h4>
-      <div class="tags">
-        <span class="tag">Arabic — Native</span><span class="tag">English — Professional</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <p class="label">Contact</p>
-    <div class="contact-list">
-      <a href="mailto:sosa.slt123@gmail.com"><span class="k">Email</span>sosa.slt123@gmail.com</a>
-      <a href="https://github.com/sultanafk" target="_blank" rel="noopener"><span class="k">GitHub</span>github.com/sultanafk</a>
-      <a href="https://www.linkedin.com/in/sultain-al-enzi-075784326/" target="_blank" rel="noopener"><span class="k">LinkedIn</span>linkedin.com/in/sultain-al-enzi</a>
-      <!-- To show a phone number publicly, uncomment the line below:
-      <a href="tel:+966530395781"><span class="k">Phone</span>+966 53 039 5781</a>
-      -->
-    </div>
-  </section>
-
-  <footer>&copy; 2026 Sultan Al-enzi</footer>
+<h2 id="certs">Certifications</h2>
+<div class="evidence">
+<figure><img src="assets/ewpt.png" alt="eWPT certificate"><figcaption><b>eWPT</b><br>INE Security, December 25, 2026<br>ID 205319219</figcaption></figure>
+<figure><img src="assets/ejpt.png" alt="eJPT certificate"><figcaption><b>eJPT</b><br>INE Security, May 29, 2026<br>ID 183799058</figcaption></figure>
 </div>
 
+<h2 id="work">Experience and projects</h2>
+<details open><summary>Cooperative training, full stack web development</summary><div>
+<p>Riyadh Second Health Cluster, King Fahad Medical City, June to August 2026</p>
+<ul><li>Built an ASP.NET Web Forms application on Microsoft SQL Server.</li><li>Protected the data layer against SQL injection with parameterized queries.</li><li>Added server-side validation and error handling.</li><li>Deployed to a live host and configured its security settings.</li></ul></div></details>
+<details><summary>Cat Store Management System</summary><div>
+<p>ASP.NET Web Forms, C#, SQL Server</p>
+<ul><li>Add, edit, delete and display products with GridView and Repeater.</li><li>Export live data to Excel, Word and PDF.</li><li>Contact form delivered through SMTP.</li></ul></div></details>
+
+<h2 id="finding">One finding, fixed</h2>
+<p>An illustrative example of SQL injection in C#, and the parameterized query that closes it.</p>
+<details open><summary>SQL injection in a product search</summary><div>
+<pre id="code"></pre><button class="btn" id="patch" type="button">Apply the fix</button><p id="why" aria-live="polite"></p></div></details>
+<h2 id="skills">Skills</h2>
+<p><b>Security:</b> Penetration testing, web app security, network reconnaissance, vulnerability assessment, secure coding, SQL injection prevention</p>
+<p><b>Development:</b> C#, ASP.NET Web Forms, Entity Framework, HTML, CSS, JavaScript, jQuery, Bootstrap</p>
+<p><b>Data and tools:</b> Microsoft SQL Server, T-SQL, Visual Studio, IIS, Git, Power BI</p>
+<p><b>Languages:</b> Arabic (native), English (professional)</p>
+
+<h2 id="contact">Contact</h2>
+<p><a href="mailto:sosa.slt123@gmail.com">sosa.slt123@gmail.com</a><br><a href="https://github.com/sultanafk">github.com/sultanafk</a><br><a href="https://www.linkedin.com/in/sultain-al-anazi-075784326/">LinkedIn profile</a></p>
+</div></main>
+<button id="tb" type="button" aria-expanded="false">&gt;_ terminal</button>
+<div id="term" hidden><div id="out" aria-live="polite">Type help</div><input id="cmd" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<canvas id="bug" aria-hidden="true"></canvas>
 <script>
-(function(){
-  var root = document.documentElement,
-      btn  = document.getElementById('themeToggle'),
-      MOON = '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-      SUN  = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/>'
-           + '<path d="M12 2v2M12 20v2M2 12h2M20 12h2'
-           + 'M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5'
-           + 'M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>';
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+// split text into letters
+const walk=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT),nodes=[];
+while(walk.nextNode())if(walk.currentNode.textContent.trim()&&!walk.currentNode.parentElement.closest('#code,#why,#patch'))nodes.push(walk.currentNode);
+nodes.forEach(t=>{const f=document.createDocumentFragment();t.textContent.split(/(\s+)/).forEach(word=>{if(!word.trim()){f.append(word);return}
+ const w=document.createElement('span');w.style.whiteSpace='nowrap';for(const l of word){const e=document.createElement('span');e.className='ch';e.textContent=l;w.append(e)}f.append(w)});t.replaceWith(f)});
+const chars=[...document.querySelectorAll('.ch')],c=document.getElementById('bug'),x=c.getContext('2d');
+let W,H,near=[],tick=0;
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+addEventListener('resize',size);size();
+const m={x:W*.75,y:H*.35};
+['pointermove','pointerdown'].forEach(n=>addEventListener(n,e=>{m.x=e.clientX;m.y=e.clientY}));
+const spider=(px,py)=>({x:px,y:py,a:0,legs:[...Array(8)].map((_,i)=>{const side=i<4?-1:1;return{side,ang:side*(.55+(i%4)*.65),x:px,y:py,tx:px,ty:py}})});
+const line=(a,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();a.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke()};
+function bolt(ax,ay,bx,by){const pts=[[ax,ay]];for(let i=1;i<6;i++)pts.push([ax+(bx-ax)*i/6+Math.random()*14-7,ay+(by-ay)*i/6+Math.random()*14-7]);pts.push([bx,by]);line(pts,1,'#a6e0d8')}
+function move(p,gx,gy,max){const dx=gx-p.x,dy=gy-p.y,d=Math.hypot(dx,dy);
+ if(d>8){const v=Math.min(d*.12,max);p.x+=dx/d*v;p.y+=dy/d*v;const t=Math.atan2(dy,dx);p.a+=Math.atan2(Math.sin(t-p.a),Math.cos(t-p.a))*.15}return d}
+function blob(cx,cy,rx,ry,a,b){const g=x.createRadialGradient(cx-rx*.3,cy-ry*.5,1,cx,cy,rx*1.2);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.stroke()}
+function dot(cx,cy,r,col){x.fillStyle=col;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+function fancy(p){x.save();x.lineCap=x.lineJoin='round';
+ p.legs.forEach(l=>{const a=p.a+l.ang,gx=p.x+Math.cos(a)*72,gy=p.y+Math.sin(a)*72;
+  if(Math.hypot(gx-l.tx,gy-l.ty)>36){l.tx=gx+Math.cos(p.a)*16;l.ty=gy+Math.sin(p.a)*16}
+  l.x+=(l.tx-l.x)*.25;l.y+=(l.ty-l.y)*.25;
+  const at=(f,o)=>[p.x+(l.x-p.x)*f+Math.cos(a-l.side*1.57)*o,p.y+(l.y-p.y)*f+Math.sin(a-l.side*1.57)*o];
+  const h=at(.14,3),k=at(.48,24),n=at(.8,13),f=[l.x,l.y];
+  [[h,k,6],[k,n,4],[n,f,2]].forEach(([u,v,w])=>{line([u,v],w+1.5,'#05060a');line([u,v],w,'#3d465c');line([u,v],w*.25,'#8f9ab3')});
+  dot(k[0],k[1],3.5,'#c58b62');dot(n[0],n[1],2.5,'#c58b62');dot(f[0],f[1],1.8,'#a6e0d8')});
+ x.translate(p.x,p.y);x.rotate(p.a);x.strokeStyle='#6d7892';x.lineWidth=1.2;
+ const pulse=.5+.5*Math.sin(tick/20);
+ x.shadowColor='#000';x.shadowBlur=14;blob(-21,0,21,15,'#4a5470','#10131d');x.shadowBlur=0;
+ line([[-36,0],[-27,-8],[-12,-6]],1,'#c58b62');line([[-36,0],[-27,8],[-12,6]],1,'#c58b62');
+ x.shadowColor='#74a9a4';x.shadowBlur=8+pulse*14;dot(-22,0,3.5+pulse,'#a6e0d8');x.shadowBlur=0;
+ x.strokeStyle='#6d7892';blob(6,0,13,11,'#596483','#161a27');blob(19,0,7,7,'#4a5470','#161a27');
+ line([[24,-3],[30,-5],[32,-1]],2,'#c58b62');line([[24,3],[30,5],[32,1]],2,'#c58b62');
+ x.shadowColor='#e0795a';x.shadowBlur=7;[[23,-2.5,1.8],[23,2.5,1.8],[20,-5,1.1],[20,5,1.1]].forEach(e=>dot(e[0],e[1],e[2],'#f08a66'));
+ x.restore()}
+function paint(p){if(p===hero)return fancy(p);p.legs.forEach(l=>{const a=p.a+l.ang,gx=p.x+Math.cos(a)*52,gy=p.y+Math.sin(a)*52;
+  if(Math.hypot(gx-l.tx,gy-l.ty)>34){l.tx=gx+Math.cos(p.a)*14;l.ty=gy+Math.sin(p.a)*14}
+  l.x+=(l.tx-l.x)*.35;l.y+=(l.ty-l.y)*.35;
+  const mx=(p.x+l.x)/2,my=(p.y+l.y)/2,k=[mx+Math.cos(a-l.side*1.3)*18,my+Math.sin(a-l.side*1.3)*18];
+  line([[p.x,p.y],k,[l.x,l.y]],2.5,'#7d828b');x.fillStyle='#c58b62';x.fillRect(k[0]-2,k[1]-2,4,4);x.fillRect(l.x-1.5,l.y-1.5,3,3)});
+ x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle='#2a2f37';x.strokeStyle='#74a9a4';x.lineWidth=1.5;
+ [[-11,13,9],[7,8,7]].forEach(([o,a,b])=>{x.beginPath();x.ellipse(o,0,a,b,0,0,7);x.fill();x.stroke()});
+ x.fillStyle='#d8694f';x.fillRect(10,-4,3,2);x.fillRect(10,2,3,2);x.restore()}
 
-  function isLight(){
-    var t = root.getAttribute('data-theme');
-    if (t) return t === 'light';
-    return window.matchMedia('(prefers-color-scheme: light)').matches;
-  }
-  function paint(){ btn.innerHTML = isLight() ? SUN : MOON; }
+// build intro: hide what is on screen, spiders reveal it
+const mid=e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]};
+const parts=[...document.querySelectorAll('.ch,img,.btn,h2,figure,details')].filter(e=>!e.closest('#nav'));
+const cls=e=>e.matches('.ch,img')?'hide':'ghost';
+parts.forEach(e=>e.classList.add(cls(e)));
+let pending=parts.slice();
+const COUNT=W<700?2:4;
+const crew=[...Array(COUNT)].map((_,i)=>spider(i%2?W+60:-60,H*(i+.5)/COUNT));
+const hero=spider(W+60,H*.6);
+const show=e=>{e.classList.remove('hide','ghost');if(e.matches('.ch')){e.classList.add('born');setTimeout(()=>e.classList.remove('born'),1000)}};
+const hud=document.createElement('div');hud.id='hud';hud.setAttribute('aria-hidden','true');hud.innerHTML='<span></span><i></i>';document.body.append(hud);
+let threads=[],waves=[],moved=Date.now(),shown=-1;
+addEventListener('pointermove',()=>moved=Date.now());
+addEventListener('pointerdown',e=>{waves.push({x:e.clientX,y:e.clientY,r:0,hit:new Set()});moved=Date.now()});
+function extras(){
+ // silk left behind by the builders
+ threads=threads.filter(t=>(t.l-=.012)>0);
+ threads.forEach(t=>line([[t.p.x,t.p.y],[t.x,t.y-scrollY]],.7,`rgba(211,207,198,${t.l*.5})`));
+ // click: a pulse that shakes the letters it passes
+ waves=waves.filter(w=>(w.r+=9)<260);
+ waves.forEach(w=>{x.strokeStyle=`rgba(116,169,164,${1-w.r/260})`;x.lineWidth=2;x.beginPath();x.arc(w.x,w.y,w.r,0,7);x.stroke();
+  for(const e of chars){if(w.hit.has(e))continue;const[cx,cy]=mid(e),dx=cx-w.x,dy=cy-w.y,d=Math.hypot(dx,dy);
+   if(d<w.r&&d>w.r-30){w.hit.add(e);const f=14*(1-d/260)/(d||1);e.style.translate=`${dx*f}px ${dy*f}px`;setTimeout(()=>e.style.translate='',220)}}});
+ const n=Math.round(100*(1-pending.length/parts.length));
+ if(n!==shown){shown=n;hud.firstChild.textContent=n<100?`building ${n}%`:'build complete';hud.lastChild.style.width=n+'%'}
+}
+const skip=document.createElement('button');skip.id='skip';skip.textContent='Show full page';document.body.append(skip);
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+skip.onclick=()=>{pending.forEach(show);pending=[];skip.remove()};
 
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved) root.setAttribute('data-theme', saved);
-  } catch(e){}
-
-  paint();
-  btn.addEventListener('click', function(){
-    var next = isLight() ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch(e){}
-    paint();
-  });
-})();
+function frame(){requestAnimationFrame(frame);tick++;x.clearRect(0,0,W,H);
+ // builders only work on what the visitor is looking at
+ const todo=pending.map(e=>{const r=e.getBoundingClientRect();return{e,w:r.width,x:r.x+r.width/2,y:r.y+r.height/2,top:r.top}})
+  .filter(o=>o.w&&o.top<H-20&&o.y>0).sort((a,b)=>a.y-b.y||a.x-b.x);
+ const built=new Set();extras();
+ crew.forEach((p,i)=>{const j=todo[Math.floor(i*todo.length/COUNT)];
+  if(j){move(p,j.x,j.y,3.2);
+   todo.forEach(o=>{if(Math.hypot(o.x-p.x,o.y-p.y)<50){show(o.e);built.add(o.e);if(Math.random()<.3)threads.push({p,x:o.x,y:o.y+scrollY,l:1})}});
+   if(Math.random()<.03)bolt(p.x,p.y,j.x,j.y)}
+  else move(p,i%2?W+90:-90,p.y,2);
+  paint(p)});
+ if(built.size){pending=pending.filter(e=>!built.has(e));if(!pending.length)skip.remove()}
+ // follower: slow, and stays beside the pointer
+ const idle=Date.now()-moved>5000;
+ if(idle){const hx=W-70,hy=H*.35+Math.sin(tick/45)*45;move(hero,hx,hy,2.2);
+  if(Math.abs(hero.x-hx)<20){line([[hero.x,0],[hero.x,hero.y]],1,'#d3cfc666')}}
+ else move(hero,m.x+90,m.y+70,2.2);
+ paint(hero);
+ if(tick%5==0){near=[];for(const e of chars){e.classList.remove('zap');const r=e.getBoundingClientRect();if(!r.width)continue;const cx=r.x+r.width/2,cy=r.y+r.height/2;if(Math.hypot(cx-hero.x,cy-hero.y)<95)near.push([e,cx,cy])}
+  near.forEach(([e])=>{e.style.setProperty('--x',Math.random()*3-1.5+'px');e.style.setProperty('--y',Math.random()*3-1.5+'px');e.classList.add('zap')})}
+ for(let i=0;i<Math.min(3,near.length);i++){const n=near[Math.random()*near.length|0];bolt(hero.x,hero.y,n[1],n[2])}
+}
+frame()}
+</script>
+<script>
+const $id=i=>document.getElementById(i);
+const bad=`var sql = "SELECT * FROM Products WHERE Name = '"
+          + txtSearch.Text + "'";
+var cmd = new SqlCommand(sql, conn);`,
+good=`var sql = "SELECT * FROM Products WHERE Name = @name";
+var cmd = new SqlCommand(sql, conn);
+cmd.Parameters.Add("@name", SqlDbType.NVarChar, 100)
+   .Value = txtSearch.Text;`;
+let fixed=false;
+function render(){$id('code').textContent=fixed?good:bad;$id('code').className=fixed?'ok':'';$id('patch').textContent=fixed?'Show the vulnerable code':'Apply the fix';
+ $id('why').textContent=fixed?'Fixed: the input is sent as data, so it cannot change the structure of the query.':'Vulnerable: user input is joined into the SQL text, so it can change what the query does.'}
+$id('patch').onclick=()=>{fixed=!fixed;render()};render();
+const cmds={help:'whoami  certs  projects  skills  contact  cv  clear',whoami:'Sultan Al-enzi, cybersecurity student',certs:'eWPT (Dec 2026)\neJPT (May 2026)',
+ projects:'Cat Store Management System\nCo-op training web application',skills:'Web app security, recon, vulnerability assessment, C#, SQL Server',contact:'sosa.slt123@gmail.com\ngithub.com/sultanafk'};
+const term=$id('term'),tb=$id('tb'),inp=$id('cmd'),out=$id('out');
+function toggle(o){term.hidden=!o;tb.setAttribute('aria-expanded',o);if(o)inp.focus()}
+tb.onclick=()=>toggle(term.hidden);
+inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){toggle(false);return}if(e.key!=='Enter')return;
+ const c=inp.value.trim().toLowerCase();inp.value='';if(!c)return;
+ if(c==='clear'){out.textContent='';return}
+ if(c==='cv'){const a=document.createElement('a');a.href='assets/Sultan_Al-enzi_CV.pdf';a.download='';a.click()}
+ out.textContent+=`\n$ ${c}\n`+(c==='cv'?'Downloading CV':Object.hasOwn(cmds,c)?cmds[c]:'Unknown command. Type help');out.scrollTop=out.scrollHeight});
 </script>
 </body>
 </html>
